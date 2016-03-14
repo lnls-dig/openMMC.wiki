@@ -3,6 +3,7 @@ Guide to configure the clock switching inside the uTCA crate (NAT MCH + Schroff 
 
 ## AFC Configuration
 The AFC board has a crossbar clock switch that is configured upon payload activation (Hotswap handle pressed - Blue LED off).
+
 The outputs configuration is defined inside the file openMMC/port/board/<board-name>/adn4604_usercfg.h
 In this file you can change the clock outputs (ADN4604\_CFG\_OUT\_n) and if you want to enable them (ADN4604\_EN\_OUT\_n)
 For example:
