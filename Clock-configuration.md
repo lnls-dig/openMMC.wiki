@@ -4,9 +4,8 @@ Guide to configure the clock switching inside the uTCA crate (NAT MCH + Schroff 
 ## AFC Configuration
 The AFC board has a crossbar clock switch that is configured upon payload activation (Hotswap handle pressed - Blue LED off).
 
-The outputs configuration is defined inside the file openMMC/port/board/<board-name>/adn4604_usercfg.h
-In this file you can change the clock outputs (ADN4604\_CFG\_OUT\_n) and if you want to enable them (ADN4604\_EN\_OUT\_n)
-For example:
+The outputs configuration is defined inside the file openMMC/port/board/\<board-name\>/adn4604_usercfg.h .
+In this file you can change the clock outputs (ADN4604\_CFG\_OUT\_n). For example:
 
 	#define ADN4604_CFG_OUT_0       0	/* TCLKD_OUT */
 	#define ADN4604_CFG_OUT_1       0	/* TCLKC_OUT */
@@ -24,6 +23,27 @@ For example:
 	#define ADN4604_CFG_OUT_13      5	/* OP15C (Aux U-Fl connector) */
 	#define ADN4604_CFG_OUT_14      14	/* FIN2_CLK2 */
 	#define ADN4604_CFG_OUT_15      14	/* FIN2_CLK3 */
+
+You must also set (in the same header) which outputs will be enabled. To do that, just set the corresponding output enable flag (ADN4604\_EN\_OUT\_n) to 1, like the following:
+
+    /* Output enable flags */
+    #define ADN4604_EN_OUT_0        0       /* TCLKD_OUT */
+    #define ADN4604_EN_OUT_1        0       /* TCLKC_OUT */
+    #define ADN4604_EN_OUT_2        0       /* TCLKA_OUT */
+    #define ADN4604_EN_OUT_3        0       /* TCLKB_OUT */
+    #define ADN4604_EN_OUT_4        1       /* FPGA_CCLK */
+    #define ADN4604_EN_OUT_5        1       /* FP2_CLK2 */
+    #define ADN4604_EN_OUT_6        1       /* LINK01_CLK */
+    #define ADN4604_EN_OUT_7        1       /* FP2_CLK1 */
+    #define ADN4604_EN_OUT_8        1       /* PCIE_CLK1 */
+    #define ADN4604_EN_OUT_9        1       /* LINK23_CLK */
+    #define ADN4604_EN_OUT_10       1       /* FIN1_CLK3 */
+    #define ADN4604_EN_OUT_11       1       /* FIN1_CLK2 */
+    #define ADN4604_EN_OUT_12       0       /* RTM_SYNC_CLK */
+    #define ADN4604_EN_OUT_13       1       /* OP15C (Aux U-Fl connector) */
+    #define ADN4604_EN_OUT_14       1       /* FIN2_CLK2 */
+    #define ADN4604_EN_OUT_15       1       /* FIN2_CLK3 */
+
 
 ## MCH Configuration
 In order to receive the clock in the AFC board, the signal must be available in one of the uTCA user clock lanes (TCLKA-D) and be correctly switched to the AFC board (the MCH uses a star topology to connect the clocks to the AFCs).
